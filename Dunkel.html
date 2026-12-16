@@ -32,20 +32,20 @@
     <div>
     <div>
         <h1>Was ist die Dunkle Romantik?:</h1><br>
-        <p>&nbsp; - Strömung der Romantik <br><br>
-        &nbsp;- E. T. A. Hoffmann ist ein bekannter Vertreter (z. B. Der Sandmann) <br><br>
-       &nbsp; - Darstellung der dunklen und unheimlichen Seiten des Lebens<br><br>
-       &nbsp; - Der Sandmann ist ein Paradebeispiel, da der Hauptcharakter durch Angst und Wahnvorstellungen den Bezug zur Realität verliert und wahnsinnig wird
+        <p>&nbsp; • Strömung der Romantik <br><br>
+        &nbsp;• E. T. A. Hoffmann ist ein bekannter Vertreter (z. B. Der Sandmann) <br><br>
+       &nbsp; • Darstellung der dunklen und unheimlichen Seiten des Lebens<br><br>
+       &nbsp; • Der Sandmann ist ein Paradebeispiel, da der Hauptcharakter durch Angst und Wahnvorstellungen den Bezug zur Realität verliert und wahnsinnig wird
 </div>
       <div>
         <h1>Novalis und die Dunkle Romantik:</h1><br>
       <p> 
-&nbsp;- Novalis gehört zur Frühromantik <br><br>
-&nbsp;- In seinen Werken gibt es bereits Motive der Dunklen Romantik<br><br>
-&nbsp;- Besonders in „Hymnen an die Nacht“:<br>
+&nbsp;• Novalis gehört zur Frühromantik <br><br>
+&nbsp;• In seinen Werken gibt es bereits Motive der Dunklen Romantik<br><br>
+&nbsp;• Besonders in „Hymnen an die Nacht“:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;   Tod, Traum, Mystik und Unbewusstes<br><br>
-&nbsp;- Nacht steht für eine geheimnisvolle Gegenwelt<br><br>
-&nbsp;- Unterschiede:<br>
+&nbsp;• Nacht steht für eine geheimnisvolle Gegenwelt<br><br>
+&nbsp;• Unterschiede:<br>
  &nbsp;&nbsp;&nbsp;&nbsp;  Novalis: Dunkelheit, Sehnsucht und Spiritualität<br>
   &nbsp;&nbsp;&nbsp;&nbsp; Dunkle Romantik: Angst, Wahnsinn und Unheimliches<br><br>
 </p>
@@ -64,8 +64,82 @@
         <a href="Typische Gestaltungsmittel und Motive.html">Typische Gestaltungsmittel und Motive</a>
         <a href="Kunst.html">Romantische Kunst</a>
         <a href="Analyse.html">Gedichtsanalyse</a>
-           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, (Alina), Matthew Daniel Wiegand Romanus</a.a7>
+           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, Matthew Daniel Wiegand Romanus</a.a7>
     </div>
     
         </footer>
+
+        <!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="mp3/George Michael - Careless Whisper (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicToggle" style="
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 99999;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+    cursor: pointer;
+">
+    🔊 Musik an
+</button>
+
+<!-- MUSIC JAVASCRIPT -->
+<script>
+(() => {
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("musicToggle");
+    const videos = document.querySelectorAll("video");
+
+    let musicEnabled = true;
+    let started = false;
+
+    function updateMusic() {
+        const videoPlaying = [...videos].some(video => !video.paused);
+
+        if (!musicEnabled || videoPlaying) {
+            music.pause();
+        } else if (started) {
+            music.play().catch(() => {});
+        }
+    }
+
+    // Start music after first interaction
+    document.addEventListener("click", function firstClick() {
+        started = true;
+        updateMusic();
+    }, { once: true });
+
+    // Mute / unmute
+    button.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        musicEnabled = !musicEnabled;
+
+        button.textContent = musicEnabled
+            ? "🔊 Musik an"
+            : "🔇 Musik aus";
+
+        if (musicEnabled) {
+            started = true;
+        }
+
+        updateMusic();
+    });
+
+    // Pause music while videos play
+    videos.forEach(video => {
+        video.addEventListener("play", updateMusic);
+        video.addEventListener("pause", updateMusic);
+        video.addEventListener("ended", updateMusic);
+    });
+})();
+</script>
 </html>

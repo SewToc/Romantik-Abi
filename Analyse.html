@@ -31,18 +31,18 @@
     <div class = "mitarbeiter">
     <h1>"Mondnacht" von Eichendorff</h1>
     <img src="img/Eichendorff_1.png" class="arbeit"> <br>
-    <p>- Kernaussage:<br>
+    <p>• Kernaussage:<br>
        &nbsp;&nbsp; &nbsp;&nbsp;Harmonische Verbindung zwischen Himmel und Erde; Sehnsucht nach Freiheit, Geborgenheit und spiritueller Heimat<br><br>
-        - Bewegungsstruktur: <br>
+        • Bewegungsstruktur: <br>
        &nbsp;&nbsp; &nbsp; &nbsp;1. Strophe (vertikal): Der Himmel neigt sich zur Erde („als hätt der Himmel / Die Erde still geküsst“) <br><br>
       &nbsp;&nbsp; &nbsp;&nbsp; 2. Strophe (horizontal): Luft geht durch Felder, Ähren wogen, Wälder rauschen<br><br>
        &nbsp;&nbsp; &nbsp;&nbsp;3. Strophe (nach innen): Die Seele spannt Flügel aus und fliegt „durch die stillen Lande“, Richtung „nach Haus"<br><br>
-       - Irrealis (Konjunktiv II): <br>
+       • Irrealis (Konjunktiv II): <br>
        &nbsp;&nbsp; &nbsp; &nbsp;Die Bewegungen sind nicht real, sondern als „Als ob“ formuliert („Es war, als hätt…“, „Als flöge sie nach Haus“). Zeigt: Einheit von Kosmos, Natur und Ich existiert nur in der Imagination. <br><br>
-       - Sinne: <br>
-       &nbsp;&nbsp; &nbsp; &nbsp;Visuell (Sternenhimmel, Blüten-Schimmer) <br>
+       • Sinne: <br>
+       &nbsp;&nbsp; &nbsp; &nbsp;Visuell (Sternenhimmel, Blüten•Schimmer) <br>
        &nbsp; &nbsp;&nbsp;&nbsp; Akustisch (Luft, Ähren, Wälder) <br><br>
-       - Traumhafte Atmosphäre, Sehnsucht nach Entgrenzung und Geborgenheit
+       • Traumhafte Atmosphäre, Sehnsucht nach Entgrenzung und Geborgenheit
        
     </p>
 
@@ -52,20 +52,20 @@
     <h1>"Lied" von Eichendorff</h1>
     <img src="img/Lied.jpeg" class="arbeit"> <br>
     <p>
-- Untreue und ihre Folgen als Motiv<br><br>
-- Inhalt: Lyrisches Ich erinnert sich an die Geliebte, die ihm Treue versprochen, aber gebrochen hat <br><br>
-- Verzweiflung & Wünsche: <br>
+• Untreue und ihre Folgen als Motiv<br><br>
+• Inhalt: Lyrisches Ich erinnert sich an die Geliebte, die ihm Treue versprochen, aber gebrochen hat <br><br>
+• Verzweiflung & Wünsche: <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Fluchtfantasie: „als Spielmann [zu] reisen / Weit in die Welt hinaus<br>
 &nbsp;&nbsp;&nbsp;&nbsp;Todessehnsucht: „Ich möcht am liebsten sterben, / Da wär’s auf einmal still<br><br>
-- Sprachliche Mittel: <br>
+• Sprachliche Mittel: <br>
     &nbsp;&nbsp;&nbsp; Symbol: Ring = Treueversprechen; Zerspringen = Treuebruch. <br><br>
      &nbsp;&nbsp;&nbsp;&nbsp;Metapher: Mühlenrad = ständig wiederkehrende Erinnerung. <br><br>
      &nbsp;&nbsp;&nbsp;&nbsp;Anaphern/Parallelismen: „Ich möchte“ -> Unrast, Ziellosigkeit. <br><br>
      &nbsp;&nbsp;&nbsp;&nbsp;Alliteration: Verstärkt die Verzweiflung. <br><br>
      &nbsp;&nbsp;&nbsp;&nbsp;Unreiner Reim: Betont die innere Zerrissenheit. <br><br>
      &nbsp;&nbsp;&nbsp;&nbsp;Konjunktiv II / Irrealis: „Ich möcht…“, „Da wär’s…“ -> Wunschvorstellungen, keine Realität. <br> <br>
-- Antithetik: Treueversprechen vs. Treuebruch -> innere Zerrissenheit <br><br>
-- Fazit: Das lyrische Ich flieht aus der Realität des Treuebruchs in Wunsch- und Todesfantasien.
+• Antithetik: Treueversprechen vs. Treuebruch -> innere Zerrissenheit <br><br>
+• Fazit: Das lyrische Ich flieht aus der Realität des Treuebruchs in Wunsch- und Todesfantasien.
 
 
 
@@ -87,9 +87,83 @@
         <a href="Typische Gestaltungsmittel und Motive.html">Typische Gestaltungsmittel und Motive</a>
         <a href="Kunst.html">Romantische Kunst</a>
         <a href="Analyse.html">Gedichtsanalyse</a>
-           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, (Alina), Matthew Daniel Wiegand Romanus</a.a7>
+           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, Matthew Daniel Wiegand Romanus</a.a7>
     </div>
     
         </footer>
+
+        <!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="mp3/George Michael - Careless Whisper (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicToggle" style="
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 99999;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+    cursor: pointer;
+">
+    🔊 Musik an
+</button>
+
+<!-- MUSIC JAVASCRIPT -->
+<script>
+(() => {
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("musicToggle");
+    const videos = document.querySelectorAll("video");
+
+    let musicEnabled = true;
+    let started = false;
+
+    function updateMusic() {
+        const videoPlaying = [...videos].some(video => !video.paused);
+
+        if (!musicEnabled || videoPlaying) {
+            music.pause();
+        } else if (started) {
+            music.play().catch(() => {});
+        }
+    }
+
+    // Start music after first interaction
+    document.addEventListener("click", function firstClick() {
+        started = true;
+        updateMusic();
+    }, { once: true });
+
+    // Mute / unmute
+    button.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        musicEnabled = !musicEnabled;
+
+        button.textContent = musicEnabled
+            ? "🔊 Musik an"
+            : "🔇 Musik aus";
+
+        if (musicEnabled) {
+            started = true;
+        }
+
+        updateMusic();
+    });
+
+    // Pause music while videos play
+    videos.forEach(video => {
+        video.addEventListener("play", updateMusic);
+        video.addEventListener("pause", updateMusic);
+        video.addEventListener("ended", updateMusic);
+    });
+})();
+</script>
 </body>
 </html>

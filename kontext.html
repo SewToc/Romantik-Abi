@@ -30,13 +30,13 @@
     <br>
     <div>
         <h1>Historischer-Kontext:</h1><br>
-        <p>&nbsp;- Zeitlich zwischen 1795 und 1840 <br><br>
-        &nbsp;- Die Französische Revolution (ab 1789) als Grundstein <br><br>
-        &nbsp;- Die Napoleonischen Kriege (1803–1815) und die Industrialisierung im 19. Jahrhundert prägten diese Epoche maßgeblich<br><br>
-        &nbsp;- Die politische Situation enttäuschte das Volk. <br><br>
-        &nbsp; - Gefühl der Einschränkung durch Technik und Vernunft<br><br>
-        &nbsp;- Im 19. Jahrhundert war Deutschland in viele Einzelstaaten geteilt, weshalb sich viele Menschen Freiheit, Demokratie und nationale Einheit wünschten. <br><br>
-       &nbsp;- Der Wiener Kongress 1815 stellte die alte Ordnung wieder her, und die Revolution 1848/49 scheiterte. 
+        <p>&nbsp;• Zeitlich zwischen 1795 und 1840 <br><br>
+        &nbsp;• Die Französische Revolution (ab 1789) als Grundstein <br><br>
+        &nbsp;• Die Napoleonischen Kriege (1803-1815) und die Industrialisierung im 19. Jahrhundert prägten diese Epoche maßgeblich<br><br>
+        &nbsp;• Die politische Situation enttäuschte das Volk. <br><br>
+        &nbsp; • Gefühl der Einschränkung durch Technik und Vernunft<br><br>
+        &nbsp;• Im 19. Jahrhundert war Deutschland in viele Einzelstaaten geteilt, weshalb sich viele Menschen Freiheit, Demokratie und nationale Einheit wünschten. <br><br>
+       &nbsp;• Der Wiener Kongress 1815 stellte die alte Ordnung wieder her, und die Revolution 1848/49 scheiterte. 
 
     
       
@@ -57,10 +57,82 @@
         <a href="Typische Gestaltungsmittel und Motive.html">Typische Gestaltungsmittel und Motive</a>
         <a href="Kunst.html">Romantische Kunst</a>
         <a href="Analyse.html">Gedichtsanalyse</a>
-           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, (Alina), Matthew Daniel Wiegand Romanus</a.a7>
+           <a.a7>Projekt von Seweryn Mariusz Tocha, Benedykt Piotr Kapinos, Kotek der Spinne, Matthew Daniel Wiegand Romanus</a.a7>
     </div>
     
         </footer>
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="mp3/George Michael - Careless Whisper (Lyrics).mp3" type="audio/mpeg">
+</audio>
 
+<!-- MUSIC BUTTON -->
+<button id="musicToggle" style="
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 99999;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+    cursor: pointer;
+">
+    🔊 Musik an
+</button>
+
+<!-- MUSIC JAVASCRIPT -->
+<script>
+(() => {
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("musicToggle");
+    const videos = document.querySelectorAll("video");
+
+    let musicEnabled = true;
+    let started = false;
+
+    function updateMusic() {
+        const videoPlaying = [...videos].some(video => !video.paused);
+
+        if (!musicEnabled || videoPlaying) {
+            music.pause();
+        } else if (started) {
+            music.play().catch(() => {});
+        }
+    }
+
+    // Start music after first interaction
+    document.addEventListener("click", function firstClick() {
+        started = true;
+        updateMusic();
+    }, { once: true });
+
+    // Mute / unmute
+    button.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        musicEnabled = !musicEnabled;
+
+        button.textContent = musicEnabled
+            ? "🔊 Musik an"
+            : "🔇 Musik aus";
+
+        if (musicEnabled) {
+            started = true;
+        }
+
+        updateMusic();
+    });
+
+    // Pause music while videos play
+    videos.forEach(video => {
+        video.addEventListener("play", updateMusic);
+        video.addEventListener("pause", updateMusic);
+        video.addEventListener("ended", updateMusic);
+    });
+})();
+</script>
 </body>
 </html>
