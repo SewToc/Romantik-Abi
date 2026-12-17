@@ -4,7 +4,7 @@
 }
 
 html, body {
-    color: #ffffff;
+    color: rgb(255,255,0);
     width: 100%;
     max-width: 100%;
     margin: 0;
@@ -22,7 +22,7 @@ body {
 
 
 header {
-    color: rgb(198, 3, 216);
+    color: rgb(255,255,0);
     background-color: #2784d2;
     display: flex;
     align-items: center;
@@ -61,7 +61,7 @@ div.links {
 }
 
 a {
-    color: rgb(198, 3, 216);
+    color: rgb(255,255,0);
     font-size: large;
 }
 
@@ -125,7 +125,7 @@ table {
 }
 
 table, th, td {
-    color: rgb(255, 255, 255);
+    color: rgb(255, 255, 0);
     border: thin solid black;
     font-size: medium;
 }
@@ -165,7 +165,7 @@ footer {
 }
 
 div.foot {
-    color: rgb(198, 3, 216);
+    color: rgb(255,255,0);
     background-color: #5972e6;
     display: flex;
     justify-content: space-around;
